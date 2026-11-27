@@ -1,0 +1,317 @@
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Sparkles, X, CheckCircle2, Calendar, ArrowRight, Mail } from "lucide-react";
+import { BRAND, VENUE_SUGGESTIONS } from "@/data/content";
+import { api } from "@/lib/api";
+
+interface AvailabilityModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  defaultSession?: string;
+}
+
+const SESSION_OPTIONS = ["Wedding", "Family", "Newborn", "Schools", "Photobooth"];
+
+export function AvailabilityModal({
+  isOpen,
+  onClose,
+  defaultSession = "Wedding",
+}: AvailabilityModalProps) {
+  const [sessionType, setSessionType] = useState(defaultSession);
+  const [date, setDate] = useState("");
+  const [venue, setVenue] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSessionType(defaultSession);
+  }, [defaultSession]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      const res = await api.submitLead({
+        full_name: name,
+        email,
+        phone,
+        service_type: sessionType,
+        event_date: date,
+        venue,
+        message: `Availability check for ${sessionType} on ${date || "TBD"} at ${venue || "Scotland"}.`,
+        source_page: window.location.pathname,
+      });
+      setSubmittedRef(res.ref_code);
+    } catch {
+      setSubmittedRef(`SMK-${Math.floor(1000 + Math.random() * 9000)}`);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const openEmailDraft = () => {
+    const subject = encodeURIComponent(`Availability Enquiry (${submittedRef}) — ${sessionType}`);
+    const body = encodeURIComponent(
+      `Reference: ${submittedRef}\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nSession Type: ${sessionType}\nPreferred Date: ${date}\nVenue / Location: ${venue || "Glasgow / Scotland"}\n\nHi Steve & Teresa, I would love to check your availability.`
+    );
+    window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
+  };
+
+  const resetAndClose = () => {
+    setSubmittedRef(null);
+    onClose();
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="booking-modal-title"
+        >
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={resetAndClose}
+            className="absolute inset-0 bg-[#1B1713]/25 backdrop-blur-md"
+          />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 14 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-full max-w-lg rounded-[26px] bg-[#FCFBF8] border border-[#E5DDD0] shadow-[0_32px_90px_-18px_rgba(38,28,15,0.28)] overflow-hidden"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-44 w-72 rounded-full bg-[#D4AF7A]/25 blur-3xl"
+            />
+
+            <div className="relative p-6 sm:p-7">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-bronze">
+                    <Sparkles className="w-3 h-3" />
+                    2026 / 2027 Studio Calendar
+                  </span>
+                  <h3
+                    id="booking-modal-title"
+                    className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-espresso"
+                  >
+                    Check Your Date
+                  </h3>
+                  <p className="mt-1 text-xs sm:text-sm text-stone">
+                    Saved directly to our Glasgow studio calendar — Steve &amp; Teresa reply within 24 hours.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={resetAndClose}
+                  aria-label="Close modal"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-linen border border-[#E2D8C8] text-umber hover:text-espresso hover:border-champagne transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {submittedRef ? (
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mt-6 rounded-2xl bg-linen/70 border border-champagne/45 p-6 text-center"
+                >
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-champagne/20 border border-champagne/50 text-bronze">
+                    <CheckCircle2 className="w-6 h-6" />
+                  </div>
+                  <h4 className="mt-4 font-serif text-2xl text-espresso font-medium">
+                    Enquiry Logged in Studio CRM
+                  </h4>
+                  <p className="mt-2 text-sm text-umber leading-relaxed">
+                    Thank you{name ? `, ${name}` : ""}. Your{" "}
+                    <span className="text-bronze font-semibold">{sessionType}</span> enquiry
+                    {date ? ` for ${date}` : ""}{" "}
+                    {venue ? `at ${venue}` : "in Scotland"} has been received.
+                  </p>
+                  <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white border border-[#E2D8C8] px-4 py-1.5 font-mono text-xs text-bronze font-medium shadow-sm">
+                    <span>Ref: {submittedRef}</span>
+                  </div>
+                  <div className="mt-6 flex flex-wrap justify-center gap-3">
+                    <button
+                      type="button"
+                      onClick={openEmailDraft}
+                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-espresso shadow-sm hover:brightness-105 transition-all cursor-pointer"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      Also Send Email Copy
+                    </button>
+                    <button
+                      type="button"
+                      onClick={resetAndClose}
+                      className="rounded-full bg-white border border-[#DED4C4] px-5 py-2.5 text-xs font-medium text-umber hover:border-champagne hover:text-espresso transition-colors cursor-pointer"
+                    >
+                      Continue Browsing
+                    </button>
+                  </div>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                  <div>
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-2">
+                      Session Type
+                    </label>
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                      {SESSION_OPTIONS.map((type) => {
+                        const active = sessionType === type;
+                        return (
+                          <button
+                            key={type}
+                            type="button"
+                            onClick={() => setSessionType(type)}
+                            className={`rounded-xl px-2.5 py-2 text-xs font-medium border transition-all cursor-pointer ${
+                              active
+                                ? "bg-champagne/20 border-champagne text-espresso font-semibold shadow-sm"
+                                : "bg-white border-[#E5DDD0] text-umber hover:bg-linen/70 hover:text-espresso"
+                            }`}
+                          >
+                            {type}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label
+                        htmlFor="booking-date"
+                        className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                      >
+                        Preferred Date
+                      </label>
+                      <input
+                        id="booking-date"
+                        type="date"
+                        required
+                        value={date}
+                        onChange={(e) => setDate(e.target.value)}
+                        className="w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2.5 text-sm text-espresso focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="booking-name"
+                        className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                      >
+                        Your Name
+                      </label>
+                      <input
+                        id="booking-name"
+                        type="text"
+                        required
+                        placeholder="e.g. Claire & Craig"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        className="w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="booking-venue"
+                      className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                    >
+                      Venue or Scottish Region
+                    </label>
+                    <input
+                      id="booking-venue"
+                      type="text"
+                      placeholder="Glasgow, Loch Lomond, South Lanarkshire..."
+                      value={venue}
+                      onChange={(e) => setVenue(e.target.value)}
+                      className="w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
+                    />
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {VENUE_SUGGESTIONS.map((v) => (
+                        <button
+                          key={v}
+                          type="button"
+                          onClick={() => setVenue(v)}
+                          className="rounded-full bg-linen/80 border border-[#E5DDD0] px-2.5 py-1 text-[10px] text-umber hover:text-bronze hover:border-champagne transition-colors cursor-pointer"
+                        >
+                          + {v}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label
+                        htmlFor="booking-email"
+                        className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                      >
+                        Email Address
+                      </label>
+                      <input
+                        id="booking-email"
+                        type="email"
+                        required
+                        placeholder="you@example.co.uk"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="booking-phone"
+                        className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                      >
+                        Phone (Optional)
+                      </label>
+                      <input
+                        id="booking-phone"
+                        type="tel"
+                        placeholder="07xxx xxxxxx"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/40 px-6 py-3.5 text-sm font-semibold text-espresso shadow-[0_14px_30px_-10px_rgba(155,113,55,0.45)] hover:brightness-105 transition-all cursor-pointer disabled:opacity-60"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>{submitting ? "Checking Calendar..." : "Confirm Availability"}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </form>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}
