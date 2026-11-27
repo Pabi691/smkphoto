@@ -33,5 +33,5 @@ Thumbs.db
 legacy
 smk_photographics_luxury_hero.tsx
 
-# unreferenced 54MB raw WordPress uploads — kept locally, excluded from deploys
-public/wp-content
+# NOTE: public/wp-content/uploads IS committed — it holds the blog/page
+# media served at /wp-content/uploads/... (referenced by the API/seed data).
