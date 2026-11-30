@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { mediaUrl } from "@/lib/media";
 import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { BlurFade } from "@/components/magic/BlurFade";
@@ -53,7 +54,7 @@ export function Journal({ onSelectPost }: JournalProps) {
                   >
                     <div className="relative mb-5 aspect-[3/2] w-full overflow-hidden rounded-xl">
                       <img
-                        src={p.featured_image || "/img/boclair-house.jpg"}
+                        src={mediaUrl(p.featured_image) || "/img/boclair-house.jpg"}
                         alt={p.title}
                         loading="lazy"
                         className="size-full object-cover object-[50%_28%] transition-transform [transition-duration:1200ms] ease-out group-hover:scale-105"
@@ -94,7 +95,7 @@ export function Journal({ onSelectPost }: JournalProps) {
                   >
                     <div className="relative mb-5 aspect-[3/2] w-full overflow-hidden rounded-xl">
                       <img
-                        src={p.img}
+                        src={mediaUrl(p.img)}
                         alt={p.title}
                         loading="lazy"
                         className="size-full object-cover object-[50%_28%] transition-transform [transition-duration:1200ms] ease-out group-hover:scale-105"

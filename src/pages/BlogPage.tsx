@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { mediaUrl } from "@/lib/media";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BookOpen, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { SeoHead } from "@/components/seo/SeoHead";
@@ -143,7 +144,7 @@ export function BlogPage() {
                 <Link to={`/${p.slug}`} className="group flex h-full flex-col text-left p-4">
                   <div className="relative mb-5 aspect-[3/2] w-full overflow-hidden rounded-xl">
                     <img
-                      src={p.featured_image || "/img/boclair-house.jpg"}
+                      src={mediaUrl(p.featured_image) || "/img/boclair-house.jpg"}
                       alt={p.title}
                       loading="lazy"
                       className="size-full object-cover object-[50%_28%] transition-transform duration-700 group-hover:scale-105"

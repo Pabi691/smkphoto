@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { mediaUrl } from "@/lib/media";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { MagneticWrapper, TiltSpotlightCard } from "@/components/ui/LuxuryPrimitives";
@@ -91,7 +92,7 @@ export function PageHeroHeader({
           <TiltSpotlightCard beam innerClassName="bg-linen">
             <div className="relative h-[300px] sm:h-[360px] w-full overflow-hidden">
               <img
-                src={image}
+                src={mediaUrl(image)}
                 alt={breadcrumbLabel}
                 className="h-full w-full object-cover object-[50%_25%]"
               />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { mediaUrl } from "@/lib/media";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, ChevronRight } from "lucide-react";
 import { SeoHead } from "@/components/seo/SeoHead";
@@ -133,7 +134,7 @@ export function SlugResolverPage() {
         {post.featured_image && (
           <div className="mt-8 overflow-hidden rounded-[24px] border border-[#E5DDD0] bg-white p-2 shadow-[0_24px_60px_-20px_rgba(38,28,15,0.16)]">
             <img
-              src={post.featured_image}
+              src={mediaUrl(post.featured_image)}
               alt={post.title}
               className="max-h-[460px] w-full rounded-[16px] object-cover object-[50%_28%]"
             />
@@ -188,7 +189,7 @@ export function SlugResolverPage() {
                   <Link to={`/${r.slug}`} className="block group">
                     <div className="aspect-[3/2] overflow-hidden rounded-xl mb-3">
                       <img
-                        src={r.featured_image || "/img/hero.webp"}
+                        src={mediaUrl(r.featured_image) || "/img/hero.webp"}
                         alt={r.title}
                         className="size-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />

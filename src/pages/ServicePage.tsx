@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { mediaUrl } from "@/lib/media";
 import { Check, HelpCircle, ArrowRight } from "lucide-react";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { PageHeroHeader } from "@/components/sections/PageHeroHeader";
@@ -170,7 +171,7 @@ export function ServicePage({ slug }: ServicePageProps) {
               >
                 <div className="aspect-[4/3] overflow-hidden rounded-xl">
                   <img
-                    src={g.img}
+                    src={mediaUrl(g.img)}
                     alt={g.title}
                     style={{ objectPosition: g.objectPosition || "50% 25%" }}
                     className="size-full object-cover transition-transform duration-700 group-hover:scale-105"

@@ -33,5 +33,6 @@ Thumbs.db
 legacy
 smk_photographics_luxury_hero.tsx
 
-# NOTE: public/wp-content/uploads IS committed — it holds the blog/page
-# media served at /wp-content/uploads/... (referenced by the API/seed data).
+# Uploaded media now lives in public/media (served at /media/…, adjustable via
+# VITE_MEDIA_BASE). The old WordPress folder is replaced and excluded:
+public/wp-content

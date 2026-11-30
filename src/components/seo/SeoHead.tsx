@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { mediaUrl } from "@/lib/media";
 
 interface SeoHeadProps {
   title?: string;
@@ -55,7 +56,7 @@ export function SeoHead({
     setMeta("property", "og:title", ogTitle || finalTitle);
     setMeta("property", "og:description", ogDescription || finalDesc);
     setMeta("property", "og:type", "website");
-    if (ogImage) setMeta("property", "og:image", ogImage);
+    if (ogImage) setMeta("property", "og:image", mediaUrl(ogImage) || ogImage);
     if (canonical) setMeta("property", "og:url", canonical);
 
     setMeta("name", "twitter:card", "summary_large_image");

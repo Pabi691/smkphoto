@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
+import { mediaUrl } from "@/lib/media";
 import { motion } from "framer-motion";
 import { Maximize2, MapPin } from "lucide-react";
 import { SeoHead } from "@/components/seo/SeoHead";
@@ -22,7 +23,7 @@ export function GalleryPage() {
         if (res.items && res.items.length > 0) {
           setItems(
             res.items.map((r: GalleryRecord) => ({
-              img: r.image_url,
+              img: mediaUrl(r.image_url),
               title: r.title,
               tag: (r.category as GalleryItem["tag"]) || "Weddings",
               location: r.location || "Glasgow, Scotland",

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { mediaUrl } from "@/lib/media";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, BookOpen, X } from "lucide-react";
 import type { JournalPost } from "@/data/content";
@@ -45,7 +46,7 @@ export function ArticleModal({ post, onClose, onBookNow }: ArticleModalProps) {
           >
             <div className="relative h-56 sm:h-64 overflow-hidden">
               <img
-                src={post.img}
+                src={mediaUrl(post.img)}
                 alt={post.title}
                 className="h-full w-full object-cover object-[50%_28%]"
               />
