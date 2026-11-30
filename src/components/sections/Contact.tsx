@@ -55,7 +55,7 @@ export function Contact({ redirectOnSubmit = false }: { redirectOnSubmit?: boole
   const fieldCls =
     "w-full rounded-xl border border-[#DFD5C5] bg-alabaster/70 px-4 py-3 text-[15px] text-espresso outline-none transition-colors placeholder:text-stone/60 focus:border-bronze focus:bg-white focus:ring-2 focus:ring-champagne/25";
   const labelCls =
-    "mb-2 block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-stone";
+    "mb-2 block font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-stone";
 
   return (
     <section
@@ -65,7 +65,7 @@ export function Contact({ redirectOnSubmit = false }: { redirectOnSubmit?: boole
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6">
           <BlurFade>
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.34em] text-bronze">
+            <span className="font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-bronze">
               Let&apos;s work together
             </span>
           </BlurFade>
@@ -121,7 +121,7 @@ export function Contact({ redirectOnSubmit = false }: { redirectOnSubmit?: boole
             ].map((row, i) => (
               <BlurFade key={row.k} delay={0.2 + i * 0.08}>
                 <div className="flex flex-wrap items-baseline gap-5 border-t border-[#E5DDD0] py-5">
-                  <span className="min-w-[76px] font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">
+                  <span className="min-w-[76px] font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] text-bronze">
                     {row.k}
                   </span>
                   <span className="text-[16px] text-espresso font-medium">{row.v}</span>
@@ -130,10 +130,10 @@ export function Contact({ redirectOnSubmit = false }: { redirectOnSubmit?: boole
             ))}
             <BlurFade delay={0.45}>
               <div className="flex flex-wrap items-baseline gap-5 border-y border-[#E5DDD0] py-5">
-                <span className="min-w-[76px] font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">
+                <span className="min-w-[76px] font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] text-bronze">
                   Areas
                 </span>
-                <span className="text-sm text-umber">{AREAS.join(" · ")}</span>
+                <span className="text-sm sm:text-[15px] text-umber">{AREAS.join(" · ")}</span>
               </div>
             </BlurFade>
           </div>
@@ -225,7 +225,7 @@ export function Contact({ redirectOnSubmit = false }: { redirectOnSubmit?: boole
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/45 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-espresso shadow-md hover:brightness-105 transition-all cursor-pointer disabled:opacity-60"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/45 py-4 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.15em] text-espresso shadow-md hover:brightness-105 transition-all cursor-pointer disabled:opacity-60"
                 >
                   <span>{submitting ? "Sending Enquiry..." : "Check Your Date"}</span>
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />

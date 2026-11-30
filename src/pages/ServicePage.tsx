@@ -106,7 +106,7 @@ export function ServicePage({ slug }: ServicePageProps) {
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <TiltSpotlightCard beam innerClassName="bg-white p-7 sm:p-8">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">
+              <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] text-bronze">
                 What&apos;s Included
               </span>
               <h2 className="mt-2 font-serif text-3xl font-medium text-espresso">
@@ -123,7 +123,7 @@ export function ServicePage({ slug }: ServicePageProps) {
               <button
                 type="button"
                 onClick={() => openBooking(bookingCategory)}
-                className="mt-8 w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/45 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso shadow-sm hover:brightness-105 transition-all cursor-pointer"
+                className="mt-8 w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/45 py-3.5 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.14em] text-espresso shadow-sm hover:brightness-105 transition-all cursor-pointer"
               >
                 <span>Check Availability</span>
                 <ArrowRight className="w-4 h-4" />
@@ -154,7 +154,7 @@ export function ServicePage({ slug }: ServicePageProps) {
         <section className="mx-auto max-w-[1380px] px-5 sm:px-8 py-14">
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-bronze">
+              <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.18em] text-bronze">
                 Portfolio Highlights
               </span>
               <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-espresso">
@@ -179,7 +179,7 @@ export function ServicePage({ slug }: ServicePageProps) {
                 </div>
                 <figcaption className="px-2 pt-3 pb-1">
                   <div className="font-serif text-xl font-medium text-espresso">{g.title}</div>
-                  <div className="text-xs text-stone mt-0.5">{g.location}</div>
+                  <div className="text-[13px] text-stone mt-0.5">{g.location}</div>
                 </figcaption>
               </figure>
             ))}
@@ -191,8 +191,8 @@ export function ServicePage({ slug }: ServicePageProps) {
       <section className="border-y border-[#E5DDD0] bg-linen/55 py-16">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <div className="text-center mb-10">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-bronze">
-              <HelpCircle className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.18em] text-bronze">
+              <HelpCircle className="w-4 h-4" />
               Frequently Asked Questions
             </span>
             <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-medium text-espresso">

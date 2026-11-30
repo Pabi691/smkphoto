@@ -106,8 +106,8 @@ export function AvailabilityModal({
             <div className="relative p-6 sm:p-7">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-bronze">
-                    <Sparkles className="w-3 h-3" />
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-bronze">
+                    <Sparkles className="w-3.5 h-3.5" />
                     2026 / 2027 Studio Calendar
                   </span>
                   <h3
@@ -116,7 +116,7 @@ export function AvailabilityModal({
                   >
                     Check Your Date
                   </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-stone">
+                  <p className="mt-1 text-[13px] sm:text-sm text-stone">
                     Saved directly to our Glasgow studio calendar — Steve &amp; Teresa reply within 24 hours.
                   </p>
                 </div>
@@ -148,22 +148,22 @@ export function AvailabilityModal({
                     {date ? ` for ${date}` : ""}{" "}
                     {venue ? `at ${venue}` : "in Scotland"} has been received.
                   </p>
-                  <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white border border-[#E2D8C8] px-4 py-1.5 font-mono text-xs text-bronze font-medium shadow-sm">
+                  <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white border border-[#E2D8C8] px-4 py-1.5 font-mono text-[13px] text-bronze font-medium shadow-sm">
                     <span>Ref: {submittedRef}</span>
                   </div>
                   <div className="mt-6 flex flex-wrap justify-center gap-3">
                     <button
                       type="button"
                       onClick={openEmailDraft}
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-espresso shadow-sm hover:brightness-105 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] px-5 py-2.5 text-[13px] sm:text-sm font-semibold uppercase tracking-wider text-espresso shadow-sm hover:brightness-105 transition-all cursor-pointer"
                     >
-                      <Mail className="w-3.5 h-3.5" />
+                      <Mail className="w-4 h-4" />
                       Also Send Email Copy
                     </button>
                     <button
                       type="button"
                       onClick={resetAndClose}
-                      className="rounded-full bg-white border border-[#DED4C4] px-5 py-2.5 text-xs font-medium text-umber hover:border-champagne hover:text-espresso transition-colors cursor-pointer"
+                      className="rounded-full bg-white border border-[#DED4C4] px-5 py-2.5 text-[13px] sm:text-sm font-medium text-umber hover:border-champagne hover:text-espresso transition-colors cursor-pointer"
                     >
                       Continue Browsing
                     </button>
@@ -172,7 +172,7 @@ export function AvailabilityModal({
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                   <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-2">
+                    <label className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-2">
                       Session Type
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
@@ -183,7 +183,7 @@ export function AvailabilityModal({
                             key={type}
                             type="button"
                             onClick={() => setSessionType(type)}
-                            className={`rounded-xl px-2.5 py-2 text-xs font-medium border transition-all cursor-pointer ${
+                            className={`rounded-xl px-2.5 py-2 text-[13px] font-medium border transition-all cursor-pointer ${
                               active
                                 ? "bg-champagne/20 border-champagne text-espresso font-semibold shadow-sm"
                                 : "bg-white border-[#E5DDD0] text-umber hover:bg-linen/70 hover:text-espresso"
@@ -200,7 +200,7 @@ export function AvailabilityModal({
                     <div>
                       <label
                         htmlFor="booking-date"
-                        className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                        className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
                       >
                         Preferred Date
                       </label>
@@ -216,7 +216,7 @@ export function AvailabilityModal({
                     <div>
                       <label
                         htmlFor="booking-name"
-                        className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                        className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
                       >
                         Your Name
                       </label>
@@ -235,7 +235,7 @@ export function AvailabilityModal({
                   <div>
                     <label
                       htmlFor="booking-venue"
-                      className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                      className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
                     >
                       Venue or Scottish Region
                     </label>
@@ -253,7 +253,7 @@ export function AvailabilityModal({
                           key={v}
                           type="button"
                           onClick={() => setVenue(v)}
-                          className="rounded-full bg-linen/80 border border-[#E5DDD0] px-2.5 py-1 text-[10px] text-umber hover:text-bronze hover:border-champagne transition-colors cursor-pointer"
+                          className="rounded-full bg-linen/80 border border-[#E5DDD0] px-3 py-1 text-xs text-umber hover:text-bronze hover:border-champagne transition-colors cursor-pointer"
                         >
                           + {v}
                         </button>
@@ -265,7 +265,7 @@ export function AvailabilityModal({
                     <div>
                       <label
                         htmlFor="booking-email"
-                        className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                        className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
                       >
                         Email Address
                       </label>
@@ -282,7 +282,7 @@ export function AvailabilityModal({
                     <div>
                       <label
                         htmlFor="booking-phone"
-                        className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                        className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
                       >
                         Phone (Optional)
                       </label>

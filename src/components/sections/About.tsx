@@ -28,7 +28,7 @@ export function About() {
                 <div className="font-serif text-4xl font-semibold leading-none">
                   <NumberTicker value={30} suffix="+" />
                 </div>
-                <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em]">
+                <div className="mt-1 text-xs font-semibold uppercase tracking-[0.1em]">
                   years of
                   <br />
                   storytelling
@@ -39,7 +39,7 @@ export function About() {
 
           <div className="lg:col-span-7">
             <BlurFade>
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.34em] text-bronze">
+              <span className="font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-bronze">
                 Our vision &amp; mission
               </span>
             </BlurFade>
@@ -62,7 +62,7 @@ export function About() {
               {PILLARS.map((p, i) => (
                 <BlurFade key={p.title} delay={0.16 + i * 0.07}>
                   <SpotlightCard className="p-5 h-full">
-                    <span className="font-mono text-[10px] text-bronze">0{i + 1}</span>
+                    <span className="font-mono text-xs text-bronze">0{i + 1}</span>
                     <h4 className="mt-1.5 font-serif text-xl font-semibold text-espresso">
                       {p.title}
                     </h4>
@@ -83,7 +83,7 @@ export function About() {
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.34em] text-bronze">
+              <span className="font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-bronze">
                 Kind Words · 130+ 5★ Reviews
               </span>
               <h2 className="mt-3 font-serif text-[clamp(2rem,4vw,3.3rem)] font-medium leading-[1.08] text-espresso">
@@ -97,7 +97,7 @@ export function About() {
                   <Star key={idx} className="w-3.5 h-3.5 fill-champagne text-bronze" />
                 ))}
               </div>
-              <span className="text-xs font-semibold text-espresso">5.0 Rated Studio</span>
+              <span className="text-[13px] sm:text-sm font-semibold text-espresso">5.0 Rated Studio</span>
             </div>
           </div>
 
@@ -119,7 +119,7 @@ export function About() {
                     <div className="font-serif text-lg font-semibold text-espresso">
                       {t.couple}
                     </div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-bronze mt-0.5">
+                    <div className="font-mono text-xs uppercase tracking-[0.12em] text-bronze mt-0.5">
                       {t.service}
                     </div>
                   </div>

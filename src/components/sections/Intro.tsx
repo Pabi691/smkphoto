@@ -16,7 +16,7 @@ export function Intro() {
       <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-6">
           <BlurFade>
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.34em] text-bronze">
+            <span className="font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-bronze">
               Est. Glasgow · {BRAND.founders}
             </span>
           </BlurFade>
@@ -45,13 +45,13 @@ export function Intro() {
         {STATS.map((s, i) => (
           <BlurFade key={s.label} delay={0.12 + i * 0.07}>
             <TiltSpotlightCard beam={i === 0} innerClassName="p-6 sm:p-7">
-              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone">
+              <div className="font-mono text-xs uppercase tracking-[0.18em] text-stone">
                 0{i + 1}
               </div>
               <div className="mt-2 font-serif text-[clamp(2.4rem,3.6vw,3.3rem)] font-semibold leading-none text-bronze">
                 <NumberTicker value={s.value} suffix={s.suffix} />
               </div>
-              <div className="mt-2.5 text-xs font-medium uppercase tracking-[0.12em] text-umber">
+              <div className="mt-2.5 text-[13px] sm:text-sm font-medium uppercase tracking-[0.08em] text-umber">
                 {s.label}
               </div>
             </TiltSpotlightCard>

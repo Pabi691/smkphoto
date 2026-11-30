@@ -14,7 +14,7 @@ export function QuoteBand() {
           </p>
         </BlurFade>
         <BlurFade delay={0.2}>
-          <cite className="mt-7 block font-mono text-[11px] uppercase not-italic tracking-[0.24em] text-bronze">
+          <cite className="mt-7 block font-mono text-xs sm:text-[13px] uppercase not-italic tracking-[0.18em] text-bronze">
             — Steve &amp; Teresa McKenna · SMK Photographics, Glasgow
           </cite>
         </BlurFade>

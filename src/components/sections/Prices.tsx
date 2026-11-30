@@ -37,7 +37,7 @@ export function Prices({ onRequestPackage }: PricesProps) {
                   : "bg-white"
               )}
             >
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">
+              <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] text-bronze">
                 {t.kicker}
               </span>
               <h3 className="mt-3 font-serif text-[clamp(1.85rem,2.6vw,2.4rem)] font-medium text-espresso">
@@ -63,7 +63,7 @@ export function Prices({ onRequestPackage }: PricesProps) {
                   onRequestPackage(mapped);
                 }}
                 className={cn(
-                  "mt-8 inline-flex items-center justify-center gap-2 rounded-full py-3.5 px-6 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-300 cursor-pointer",
+                  "mt-8 inline-flex items-center justify-center gap-2 rounded-full py-3.5 px-6 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.14em] transition-all duration-300 cursor-pointer",
                   t.featured
                     ? "bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/45 text-espresso shadow-md hover:brightness-105"
                     : "bg-linen border border-[#DED4C4] text-espresso hover:border-champagne hover:bg-champagne/15"

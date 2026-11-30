@@ -62,15 +62,15 @@ export function LightboxModal({
           {/* Top Daylight Header Bar */}
           <div className="flex items-center justify-between px-5 sm:px-8 py-4 border-b border-[#E5DDD0] bg-white/80 backdrop-blur-md">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs font-medium text-bronze">
+              <span className="font-mono text-[13px] font-medium text-bronze">
                 {String(activeIndex + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
               </span>
               <span className="h-3.5 w-px bg-[#DED4C4]" />
               <span className="font-serif text-lg sm:text-xl font-medium text-espresso">
                 {activeSlide.title}
               </span>
-              <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-linen border border-[#E5DDD0] px-3 py-1 font-mono text-[11px] text-umber">
-                <Aperture className="w-3 h-3 text-bronze" />
+              <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-linen border border-[#E5DDD0] px-3 py-1 font-mono text-xs text-umber">
+                <Aperture className="w-3.5 h-3.5 text-bronze" />
                 {activeSlide.exif}
               </span>
             </div>
@@ -79,7 +79,7 @@ export function LightboxModal({
               <button
                 type="button"
                 onClick={() => onBookShoot(activeSlide.categoryLabel)}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-champagne/20 border border-champagne/60 px-4 py-1.5 text-xs font-semibold text-espresso hover:bg-champagne hover:text-espresso transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-champagne/20 border border-champagne/60 px-4 py-1.5 text-[13px] font-semibold text-espresso hover:bg-champagne hover:text-espresso transition-colors cursor-pointer"
               >
                 <span>Inquire Similar Shoot</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-bronze" />
@@ -123,9 +123,9 @@ export function LightboxModal({
                   />
                 </div>
                 <div className="mt-4 text-center max-w-xl">
-                  <p className="text-xs sm:text-sm text-umber">{activeSlide.snippet}</p>
-                  <p className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-mono text-bronze">
-                    <MapPin className="w-3 h-3" />
+                  <p className="text-[13px] sm:text-sm text-umber">{activeSlide.snippet}</p>
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-mono text-bronze">
+                    <MapPin className="w-3.5 h-3.5" />
                     {activeSlide.location}
                   </p>
                 </div>

@@ -17,7 +17,7 @@ export function SectionHeading({
   return (
     <div className={cn("mb-14 max-w-2xl md:mb-18", center && "mx-auto text-center", className)}>
       <BlurFade>
-        <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.34em] text-bronze">
+        <span className="inline-flex items-center gap-2 font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-bronze">
           {kicker}
         </span>
       </BlurFade>

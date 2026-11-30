@@ -29,17 +29,17 @@ export function PageHeroHeader({
         <div className="lg:col-span-7">
           <nav
             aria-label="Breadcrumb"
-            className="mb-5 inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-[#E5DDD0] px-3.5 py-1 text-[11px] font-mono text-stone shadow-sm"
+            className="mb-5 inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-[#E5DDD0] px-3.5 py-1.5 text-xs font-mono text-stone shadow-sm"
           >
             <Link to="/" className="hover:text-bronze transition-colors">
               Home
             </Link>
-            <ChevronRight className="w-3 h-3 text-bronze" />
+            <ChevronRight className="w-3.5 h-3.5 text-bronze" />
             <span className="text-espresso font-medium">{breadcrumbLabel}</span>
           </nav>
 
           <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-bronze">
+            <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-bronze">
               {kicker}
             </span>
           </div>
@@ -68,7 +68,7 @@ export function PageHeroHeader({
                 <button
                   type="button"
                   onClick={onCtaClick}
-                  className="group relative overflow-hidden inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/45 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso shadow-md hover:brightness-105 transition-all cursor-pointer"
+                  className="group relative overflow-hidden inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/45 px-7 py-3.5 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.14em] text-espresso shadow-md hover:brightness-105 transition-all cursor-pointer"
                 >
                   <span
                     aria-hidden="true"
@@ -80,7 +80,7 @@ export function PageHeroHeader({
               </MagneticWrapper>
               <Link
                 to="/gallery"
-                className="inline-flex items-center gap-2 rounded-full bg-white/90 border border-[#DED4C4] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-espresso hover:border-champagne transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-white/90 border border-[#DED4C4] px-6 py-3.5 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.14em] text-espresso hover:border-champagne transition-colors"
               >
                 View Portfolio
               </Link>

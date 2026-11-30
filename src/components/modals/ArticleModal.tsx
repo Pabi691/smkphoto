@@ -60,8 +60,8 @@ export function ArticleModal({ post, onClose, onBookNow }: ArticleModalProps) {
                 <X className="w-4 h-4" />
               </button>
               <div className="absolute bottom-5 left-6 right-6">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#EAD2AC]">
-                  <BookOpen className="w-3 h-3" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#EAD2AC]">
+                  <BookOpen className="w-3.5 h-3.5" />
                   {post.tag} · {post.readTime}
                 </span>
                 <h3 className="mt-1.5 font-serif text-2xl sm:text-3xl font-medium text-white leading-tight">
@@ -93,7 +93,7 @@ export function ArticleModal({ post, onClose, onBookNow }: ArticleModalProps) {
                   <p className="font-serif text-xl font-medium text-espresso">
                     Planning your session or wedding?
                   </p>
-                  <p className="text-xs text-stone mt-0.5">
+                  <p className="text-[13px] sm:text-sm text-stone mt-0.5">
                     Chat directly with Steve &amp; Teresa at our Mount Florida studio.
                   </p>
                 </div>
@@ -103,7 +103,7 @@ export function ArticleModal({ post, onClose, onBookNow }: ArticleModalProps) {
                     onClose();
                     onBookNow();
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/40 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-espresso shadow-sm hover:brightness-105 transition-all shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/40 px-5 py-2.5 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.12em] text-espresso shadow-sm hover:brightness-105 transition-all shrink-0 cursor-pointer"
                 >
                   <span>Check Your Date</span>
                   <ArrowRight className="w-3.5 h-3.5" />

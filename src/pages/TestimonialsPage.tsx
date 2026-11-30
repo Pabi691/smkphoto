@@ -72,7 +72,7 @@ export function TestimonialsPage() {
                 <div className="font-serif text-xl font-semibold text-espresso">
                   {r.client_name}
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-bronze mt-1">
+                <div className="font-mono text-xs uppercase tracking-[0.14em] text-bronze mt-1">
                   {r.service_label} {r.venue ? `· ${r.venue}` : ""}
                 </div>
               </div>

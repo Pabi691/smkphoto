@@ -59,7 +59,7 @@ export function ServiceModal({ service, onClose, onBookService }: ServiceModalPr
                 <X className="w-4 h-4" />
               </button>
               <div className="absolute bottom-5 left-6 right-6">
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EAD2AC]">
+                <span className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.16em] text-[#EAD2AC]">
                   {service.n} · SMK Photographics Service
                 </span>
                 <h3 className="mt-1 font-serif text-3xl sm:text-4xl font-medium text-white">
@@ -69,10 +69,10 @@ export function ServiceModal({ service, onClose, onBookService }: ServiceModalPr
             </div>
 
             <div className="p-6 sm:p-8 space-y-7">
-              <p className="text-sm sm:text-base leading-relaxed text-umber">{service.longDesc}</p>
+              <p className="text-[15px] sm:text-base leading-relaxed text-umber">{service.longDesc}</p>
 
               <div className="rounded-2xl bg-linen/70 border border-[#E5DDD0] p-5">
-                <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze font-semibold mb-3">
+                <h4 className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.16em] text-bronze font-semibold mb-3">
                   What&apos;s Included
                 </h4>
                 <ul className="space-y-2.5">
@@ -86,8 +86,8 @@ export function ServiceModal({ service, onClose, onBookService }: ServiceModalPr
               </div>
 
               <div>
-                <h4 className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-bronze font-semibold mb-3.5">
-                  <HelpCircle className="w-3.5 h-3.5" />
+                <h4 className="inline-flex items-center gap-2 font-mono text-xs sm:text-[13px] uppercase tracking-[0.16em] text-bronze font-semibold mb-3.5">
+                  <HelpCircle className="w-4 h-4" />
                   Frequently Asked Questions
                 </h4>
                 <div className="space-y-3">
@@ -104,7 +104,7 @@ export function ServiceModal({ service, onClose, onBookService }: ServiceModalPr
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#E5DDD0]">
-                <span className="text-xs text-stone">
+                <span className="text-[13px] sm:text-sm text-stone">
                   Glasgow, South Lanarkshire &amp; all across Scotland
                 </span>
                 <button
@@ -123,7 +123,7 @@ export function ServiceModal({ service, onClose, onBookService }: ServiceModalPr
                     onClose();
                     onBookService(label);
                   }}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/40 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-espresso shadow-md hover:brightness-105 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/40 px-6 py-3 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.12em] text-espresso shadow-md hover:brightness-105 transition-all cursor-pointer"
                 >
                   <span>Check Availability</span>
                   <ArrowRight className="w-4 h-4" />

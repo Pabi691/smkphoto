@@ -52,7 +52,7 @@ export function Gallery({ onOpenGalleryItem }: GalleryProps) {
                 type="button"
                 onClick={() => setFilter(cat)}
                 className={cn(
-                  "relative rounded-xl px-4 py-2 text-xs font-medium transition-colors cursor-pointer",
+                  "relative rounded-xl px-4 py-2 text-[13px] sm:text-sm font-medium transition-colors cursor-pointer",
                   active ? "text-espresso font-semibold" : "text-stone hover:text-espresso"
                 )}
               >
@@ -101,14 +101,14 @@ export function Gallery({ onOpenGalleryItem }: GalleryProps) {
               </span>
 
               <figcaption className="absolute bottom-3.5 left-4 right-4 translate-y-2 opacity-0 transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#EAD2AC]">
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#EAD2AC]">
                   {g.tag}
                 </span>
                 <div className="font-serif text-xl italic text-white leading-tight mt-0.5">
                   {g.title}
                 </div>
-                <div className="mt-1 inline-flex items-center gap-1 text-[11px] text-white/80">
-                  <MapPin className="w-3 h-3 text-[#EAD2AC]" />
+                <div className="mt-1 inline-flex items-center gap-1 text-xs text-white/85">
+                  <MapPin className="w-3.5 h-3.5 text-[#EAD2AC]" />
                   {g.location}
                 </div>
               </figcaption>

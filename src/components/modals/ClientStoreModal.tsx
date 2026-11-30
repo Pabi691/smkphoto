@@ -61,8 +61,8 @@ export function ClientStoreModal({ isOpen, onClose, onToast }: ClientStoreModalP
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-bronze">
-                  <ShoppingBag className="w-3 h-3" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-bronze">
+                  <ShoppingBag className="w-3.5 h-3.5" />
                   Client Fine-Art Print Portal
                 </span>
                 <h3
@@ -71,7 +71,7 @@ export function ClientStoreModal({ isOpen, onClose, onToast }: ClientStoreModalP
                 >
                   Purchase Photos
                 </h3>
-                <p className="mt-1 text-xs sm:text-sm text-stone">
+                <p className="mt-1 text-[13px] sm:text-sm text-stone">
                   Order heirloom wedding albums, framed wall art, or school &amp; nursery portrait packs.
                 </p>
               </div>
@@ -89,7 +89,7 @@ export function ClientStoreModal({ isOpen, onClose, onToast }: ClientStoreModalP
               <div>
                 <label
                   htmlFor="gallery-code"
-                  className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                  className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
                 >
                   Shoot / School Access Code (Optional)
                 </label>
@@ -109,7 +109,7 @@ export function ClientStoreModal({ isOpen, onClose, onToast }: ClientStoreModalP
               <div>
                 <label
                   htmlFor="client-email"
-                  className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1.5"
+                  className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
                 >
                   Your Email Address
                 </label>
@@ -126,7 +126,7 @@ export function ClientStoreModal({ isOpen, onClose, onToast }: ClientStoreModalP
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/40 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso shadow-md hover:brightness-105 transition-all cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/40 px-6 py-3.5 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.12em] text-espresso shadow-md hover:brightness-105 transition-all cursor-pointer"
               >
                 <Mail className="w-4 h-4" />
                 <span>Request Gallery &amp; Print Access</span>
@@ -134,7 +134,7 @@ export function ClientStoreModal({ isOpen, onClose, onToast }: ClientStoreModalP
               </button>
             </form>
 
-            <div className="mt-5 pt-4 border-t border-[#E5DDD0] flex items-center justify-between text-xs text-stone">
+            <div className="mt-5 pt-4 border-t border-[#E5DDD0] flex flex-wrap items-center justify-between gap-2 text-[13px] text-stone">
               <span>Need help finding your gallery?</span>
               <a
                 href={BRAND.phoneHref}

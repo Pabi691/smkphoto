@@ -57,7 +57,7 @@ export function SlugResolverPage() {
       <>
         <SeoHead title="Page Not Found | SMK Photographics" noindex />
         <section className="mx-auto max-w-2xl px-5 pt-36 pb-28 text-center">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-bronze">404</span>
+          <span className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.18em] text-bronze">404</span>
           <h1 className="mt-3 font-serif text-5xl text-espresso">Page Not Found</h1>
           <p className="mt-4 text-umber">
             We couldn&apos;t locate that exact link. Explore our Glasgow photography services or browse our 123 journal guides.
@@ -65,13 +65,13 @@ export function SlugResolverPage() {
           <div className="mt-8 flex justify-center gap-3">
             <Link
               to="/"
-              className="rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-espresso"
+              className="rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] px-6 py-3 text-[13px] sm:text-sm font-semibold uppercase tracking-wider text-espresso"
             >
               Return Home
             </Link>
             <Link
               to="/blog"
-              className="rounded-full bg-white border border-[#DED4C4] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-espresso"
+              className="rounded-full bg-white border border-[#DED4C4] px-6 py-3 text-[13px] sm:text-sm font-semibold uppercase tracking-wider text-espresso"
             >
               Browse Journal
             </Link>
@@ -103,20 +103,20 @@ export function SlugResolverPage() {
       <article className="mx-auto max-w-4xl px-5 sm:px-8 pt-28 sm:pt-34 pb-24">
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E5DDD0] px-3.5 py-1 text-[11px] font-mono text-stone shadow-sm"
+          className="mb-6 inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E5DDD0] px-3.5 py-1 text-xs font-mono text-stone shadow-sm"
         >
           <Link to="/" className="hover:text-bronze">
             Home
           </Link>
-          <ChevronRight className="w-3 h-3 text-bronze" />
+          <ChevronRight className="w-3.5 h-3.5 text-bronze" />
           <Link to="/blog" className="hover:text-bronze">
             Journal
           </Link>
-          <ChevronRight className="w-3 h-3 text-bronze" />
+          <ChevronRight className="w-3.5 h-3.5 text-bronze" />
           <span className="text-espresso truncate max-w-[200px] sm:max-w-xs">{post.category}</span>
         </nav>
 
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-bronze">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-xs sm:text-[13px] uppercase tracking-[0.14em] text-bronze">
           <span>{post.category}</span>
           <span>·</span>
           <span className="inline-flex items-center gap-1">
@@ -149,7 +149,7 @@ export function SlugResolverPage() {
         {/* CTA Banner */}
         <div className="mt-10 rounded-3xl bg-linen border border-[#E2D8C8] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-bronze font-semibold">
+            <span className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.16em] text-bronze font-semibold">
               SMK Photographics · Glasgow
             </span>
             <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-espresso">
@@ -162,7 +162,7 @@ export function SlugResolverPage() {
           <button
             type="button"
             onClick={() => openBooking(post.category)}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/45 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso shadow-sm hover:brightness-105 shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/45 px-6 py-3.5 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.12em] text-espresso shadow-sm hover:brightness-105 shrink-0 cursor-pointer"
           >
             <Calendar className="w-4 h-4" />
             <span>Check Your Date</span>
@@ -177,7 +177,7 @@ export function SlugResolverPage() {
               <h3 className="font-serif text-3xl font-medium text-espresso">Related Guides</h3>
               <Link
                 to="/blog"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-bronze hover:underline"
+                className="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-semibold text-bronze hover:underline"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 All Journal Articles
@@ -194,7 +194,7 @@ export function SlugResolverPage() {
                         className="size-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-bronze">
+                    <span className="font-mono text-xs uppercase tracking-wider text-bronze">
                       {r.category}
                     </span>
                     <h4 className="mt-1 font-serif text-lg font-medium text-espresso group-hover:text-bronze line-clamp-2">

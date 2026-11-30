@@ -39,19 +39,19 @@ export function FeatureWedding({ onBookWedding }: FeatureWeddingProps) {
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#E5DDD0] px-3.5 py-1.5 text-xs font-medium text-espresso shadow-sm">
+                <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#E5DDD0] px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-espresso shadow-sm">
                   <MapPin className="w-3.5 h-3.5 text-bronze" />
                   <span>{activeVenue.area}</span>
                 </div>
 
                 <div className="absolute bottom-5 left-5 right-5 z-20">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#EAD2AC]">
+                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#EAD2AC]">
                     Featured Scottish Venue
                   </span>
                   <h3 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-white">
                     {activeVenue.name}
                   </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-white/85 max-w-md">
+                  <p className="mt-1 text-sm text-white/90 max-w-md">
                     {activeVenue.summary}
                   </p>
                 </div>
@@ -63,7 +63,7 @@ export function FeatureWedding({ onBookWedding }: FeatureWeddingProps) {
         {/* Right: Editorial Copy + Interactive Venue Selector */}
         <div className="lg:col-span-6">
           <BlurFade>
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.34em] text-bronze">
+            <span className="font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-bronze">
               Signature · Scottish Weddings
             </span>
           </BlurFade>
@@ -91,7 +91,7 @@ export function FeatureWedding({ onBookWedding }: FeatureWeddingProps) {
                     key={v.id}
                     type="button"
                     onClick={() => setActiveId(v.id)}
-                    className={`relative rounded-xl px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`relative rounded-xl px-3 py-2 text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
                       active ? "text-espresso font-semibold" : "text-stone hover:text-espresso"
                     }`}
                   >
@@ -122,7 +122,7 @@ export function FeatureWedding({ onBookWedding }: FeatureWeddingProps) {
             <button
               type="button"
               onClick={onBookWedding}
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/45 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso shadow-md hover:brightness-105 transition-all cursor-pointer"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#DFC191] via-[#ECD4AD] to-[#CDA467] border border-[#B88B4A]/45 px-7 py-3.5 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.14em] text-espresso shadow-md hover:brightness-105 transition-all cursor-pointer"
             >
               <span>Check Your Wedding Date</span>
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />

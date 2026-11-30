@@ -60,14 +60,14 @@ export function Journal({ onSelectPost }: JournalProps) {
                         className="size-full object-cover object-[50%_28%] transition-transform [transition-duration:1200ms] ease-out group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#1B1713]/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                      <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur-md border border-[#E5DDD0] px-2.5 py-1 font-mono text-[10px] text-espresso shadow-sm">
-                        <BookOpen className="w-3 h-3 text-bronze" />
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur-md border border-[#E5DDD0] px-2.5 py-1 font-mono text-xs text-espresso shadow-sm">
+                        <BookOpen className="w-3.5 h-3.5 text-bronze" />
                         {p.reading_time} min read
                       </span>
                     </div>
 
                     <div className="flex flex-1 flex-col px-1.5 pb-1.5">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-bronze">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-bronze">
                         {p.category}
                       </span>
                       <h3 className="mt-2.5 font-serif text-[clamp(1.3rem,1.75vw,1.55rem)] font-medium leading-snug text-espresso transition-colors duration-300 group-hover:text-bronze">
@@ -76,7 +76,7 @@ export function Journal({ onSelectPost }: JournalProps) {
                       <p className="mt-2.5 text-sm text-umber leading-relaxed line-clamp-2 flex-1">
                         {p.excerpt}
                       </p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-bronze">
                         Read article
                         <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                       </span>
@@ -100,13 +100,13 @@ export function Journal({ onSelectPost }: JournalProps) {
                         loading="lazy"
                         className="size-full object-cover object-[50%_28%] transition-transform [transition-duration:1200ms] ease-out group-hover:scale-105"
                       />
-                      <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur-md border border-[#E5DDD0] px-2.5 py-1 font-mono text-[10px] text-espresso shadow-sm">
-                        <BookOpen className="w-3 h-3 text-bronze" />
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur-md border border-[#E5DDD0] px-2.5 py-1 font-mono text-xs text-espresso shadow-sm">
+                        <BookOpen className="w-3.5 h-3.5 text-bronze" />
                         {p.readTime}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col px-1.5 pb-1.5">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-bronze">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-bronze">
                         {p.tag}
                       </span>
                       <h3 className="mt-2.5 font-serif text-[clamp(1.3rem,1.75vw,1.55rem)] font-medium leading-snug text-espresso transition-colors duration-300 group-hover:text-bronze">
@@ -115,7 +115,7 @@ export function Journal({ onSelectPost }: JournalProps) {
                       <p className="mt-2.5 text-sm text-umber leading-relaxed line-clamp-2 flex-1">
                         {p.excerpt}
                       </p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-bronze">
                         Read the guide
                         <ArrowUpRight className="size-3.5" />
                       </span>
@@ -129,7 +129,7 @@ export function Journal({ onSelectPost }: JournalProps) {
       <div className="mt-10 text-center">
         <Link
           to="/blog"
-          className="inline-flex items-center gap-2 rounded-full bg-white border border-[#DED4C4] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-espresso shadow-sm hover:border-champagne hover:text-bronze transition-all"
+          className="inline-flex items-center gap-2 rounded-full bg-white border border-[#DED4C4] px-7 py-3 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.12em] text-espresso shadow-sm hover:border-champagne hover:text-bronze transition-all"
         >
           <span>Browse All 123 Journal Articles</span>
           <ArrowRight className="w-4 h-4" />

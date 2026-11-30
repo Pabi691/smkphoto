@@ -166,7 +166,7 @@ export default function App() {
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-2.5 rounded-full bg-white/95 backdrop-blur-xl border border-champagne/60 px-4 py-2.5 text-xs font-medium text-espresso shadow-[0_18px_40px_rgba(38,28,15,0.18)] max-w-[92vw]"
+            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-2.5 rounded-full bg-white/95 backdrop-blur-xl border border-champagne/60 px-4 py-2.5 text-sm font-medium text-espresso shadow-[0_18px_40px_rgba(38,28,15,0.18)] max-w-[92vw]"
           >
             <Check className="w-3.5 h-3.5 text-bronze shrink-0" />
             <span className="truncate">{toastMessage}</span>

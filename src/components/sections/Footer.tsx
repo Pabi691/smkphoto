@@ -35,7 +35,7 @@ export function Footer({ onOpenStore }: FooterProps) {
             </span>
             <span className="font-serif text-2xl font-semibold leading-none text-espresso">
               SMK
-              <small className="block font-sans text-[9px] font-semibold tracking-[0.42em] text-stone mt-1">
+              <small className="block font-sans text-xs font-semibold tracking-[0.26em] text-stone mt-1">
                 PHOTOGRAPHICS
               </small>
             </span>
@@ -47,7 +47,7 @@ export function Footer({ onOpenStore }: FooterProps) {
 
         <div className="grid grid-cols-2 gap-10 py-12 md:grid-cols-4">
           <div>
-            <h5 className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">
+            <h5 className="mb-4 font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.18em] text-bronze">
               Services
             </h5>
             {SERVICE_LINKS.map((s) => (
@@ -62,7 +62,7 @@ export function Footer({ onOpenStore }: FooterProps) {
           </div>
 
           <div>
-            <h5 className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">
+            <h5 className="mb-4 font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.18em] text-bronze">
               Explore
             </h5>
             {EXPLORE_LINKS.map((n) => (
@@ -84,7 +84,7 @@ export function Footer({ onOpenStore }: FooterProps) {
           </div>
 
           <div>
-            <h5 className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">
+            <h5 className="mb-4 font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.18em] text-bronze">
               Studio
             </h5>
             <a
@@ -116,7 +116,7 @@ export function Footer({ onOpenStore }: FooterProps) {
           </div>
 
           <div>
-            <h5 className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">
+            <h5 className="mb-4 font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.18em] text-bronze">
               Follow &amp; Legal
             </h5>
             <div className="flex flex-wrap gap-3 mb-5">
@@ -137,7 +137,7 @@ export function Footer({ onOpenStore }: FooterProps) {
                 </a>
               ))}
             </div>
-            <div className="space-y-2 text-xs text-stone">
+            <div className="space-y-2 text-[13px] sm:text-sm text-stone">
               <Link to="/privacy-policy" className="block hover:text-bronze">
                 Privacy Policy
               </Link>
@@ -151,7 +151,7 @@ export function Footer({ onOpenStore }: FooterProps) {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-3 border-t border-[#E5DDD0] pt-8 text-xs tracking-wide text-stone md:flex-row">
+        <div className="flex flex-col justify-between gap-3 border-t border-[#E5DDD0] pt-8 text-[13px] sm:text-sm tracking-wide text-stone md:flex-row">
           <span>© {year} SMK Photographics · Best Photographer in Glasgow</span>
           <span>Steve &amp; Teresa McKenna · Natural · Timeless · Scotland-wide</span>
         </div>
