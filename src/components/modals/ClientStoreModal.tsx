@@ -39,7 +39,7 @@ export function ClientStoreModal({ isOpen, onClose, onToast }: ClientStoreModalP
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-5 overflow-hidden"
           role="dialog"
           aria-modal="true"
           aria-labelledby="store-modal-title"
@@ -57,7 +57,7 @@ export function ClientStoreModal({ isOpen, onClose, onToast }: ClientStoreModalP
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 14 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-md rounded-[26px] bg-[#FCFBF8] border border-[#E5DDD0] shadow-[0_32px_90px_-18px_rgba(38,28,15,0.28)] overflow-hidden p-6 sm:p-7"
+            className="relative z-10 w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[24px] sm:rounded-[26px] bg-[#FCFBF8] border border-[#E5DDD0] shadow-[0_32px_90px_-18px_rgba(38,28,15,0.28)] p-5 sm:p-7"
           >
             <div className="flex items-start justify-between gap-4">
               <div>

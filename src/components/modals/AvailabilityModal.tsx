@@ -78,7 +78,7 @@ export function AvailabilityModal({
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-5 overflow-hidden"
           role="dialog"
           aria-modal="true"
           aria-labelledby="booking-modal-title"
@@ -96,18 +96,18 @@ export function AvailabilityModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 14 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-lg rounded-[26px] bg-[#FCFBF8] border border-[#E5DDD0] shadow-[0_32px_90px_-18px_rgba(38,28,15,0.28)] overflow-hidden"
+            className="relative z-10 w-full max-w-lg max-h-[90dvh] flex flex-col rounded-[24px] sm:rounded-[26px] bg-[#FCFBF8] border border-[#E5DDD0] shadow-[0_32px_90px_-18px_rgba(38,28,15,0.28)] overflow-hidden"
           >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-44 w-72 rounded-full bg-[#D4AF7A]/25 blur-3xl"
             />
 
-            <div className="relative p-6 sm:p-7">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-bronze">
-                    <Sparkles className="w-3.5 h-3.5" />
+            <div className="relative shrink-0 px-5 pt-5 pb-3 sm:px-7 sm:pt-7 sm:pb-4 border-b border-[#EFE8DC]/80 bg-[#FCFBF8]/95">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-bronze">
+                    <Sparkles className="w-3.5 h-3.5 shrink-0" />
                     2026 / 2027 Studio Calendar
                   </span>
                   <h3
@@ -124,17 +124,19 @@ export function AvailabilityModal({
                   type="button"
                   onClick={resetAndClose}
                   aria-label="Close modal"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-linen border border-[#E2D8C8] text-umber hover:text-espresso hover:border-champagne transition-colors cursor-pointer"
+                  className="shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full bg-linen border border-[#E2D8C8] text-umber hover:text-espresso hover:border-champagne transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
+            </div>
 
+            <div className="relative flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 sm:px-7 sm:py-5">
               {submittedRef ? (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-6 rounded-2xl bg-linen/70 border border-champagne/45 p-6 text-center"
+                  className="rounded-2xl bg-linen/70 border border-champagne/45 p-5 sm:p-6 text-center"
                 >
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-champagne/20 border border-champagne/50 text-bronze">
                     <CheckCircle2 className="w-6 h-6" />
@@ -170,9 +172,9 @@ export function AvailabilityModal({
                   </div>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 min-w-0">
                   <div>
-                    <label className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-2">
+                    <label className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5 sm:mb-2">
                       Session Type
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
@@ -196,8 +198,8 @@ export function AvailabilityModal({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="min-w-0">
                       <label
                         htmlFor="booking-date"
                         className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
@@ -210,10 +212,10 @@ export function AvailabilityModal({
                         required
                         value={date}
                         onChange={(e) => setDate(e.target.value)}
-                        className="w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2.5 text-sm text-espresso focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
+                        className="w-full min-w-0 max-w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2 sm:py-2.5 text-sm text-espresso focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label
                         htmlFor="booking-name"
                         className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
@@ -227,12 +229,12 @@ export function AvailabilityModal({
                         placeholder="e.g. Claire & Craig"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
+                        className="w-full min-w-0 max-w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2 sm:py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
                       />
                     </div>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="booking-venue"
                       className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
@@ -245,7 +247,7 @@ export function AvailabilityModal({
                       placeholder="Glasgow, Loch Lomond, South Lanarkshire..."
                       value={venue}
                       onChange={(e) => setVenue(e.target.value)}
-                      className="w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
+                      className="w-full min-w-0 max-w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2 sm:py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
                     />
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {VENUE_SUGGESTIONS.map((v) => (
@@ -253,7 +255,7 @@ export function AvailabilityModal({
                           key={v}
                           type="button"
                           onClick={() => setVenue(v)}
-                          className="rounded-full bg-linen/80 border border-[#E5DDD0] px-3 py-1 text-xs text-umber hover:text-bronze hover:border-champagne transition-colors cursor-pointer"
+                          className="max-w-full text-left rounded-full bg-linen/80 border border-[#E5DDD0] px-3 py-1 text-xs text-umber hover:text-bronze hover:border-champagne transition-colors cursor-pointer"
                         >
                           + {v}
                         </button>
@@ -261,8 +263,8 @@ export function AvailabilityModal({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="min-w-0">
                       <label
                         htmlFor="booking-email"
                         className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
@@ -276,10 +278,10 @@ export function AvailabilityModal({
                         placeholder="you@example.co.uk"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
+                        className="w-full min-w-0 max-w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2 sm:py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label
                         htmlFor="booking-phone"
                         className="block text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-stone mb-1.5"
@@ -292,7 +294,7 @@ export function AvailabilityModal({
                         placeholder="07xxx xxxxxx"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
+                        className="w-full min-w-0 max-w-full rounded-xl bg-white border border-[#DFD5C5] px-3.5 py-2 sm:py-2.5 text-sm text-espresso placeholder:text-stone/50 focus:border-bronze focus:outline-none focus:ring-2 focus:ring-champagne/30"
                       />
                     </div>
                   </div>

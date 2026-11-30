@@ -53,7 +53,7 @@ export function Contact({ redirectOnSubmit = false }: { redirectOnSubmit?: boole
   };
 
   const fieldCls =
-    "w-full rounded-xl border border-[#DFD5C5] bg-alabaster/70 px-4 py-3 text-[15px] text-espresso outline-none transition-colors placeholder:text-stone/60 focus:border-bronze focus:bg-white focus:ring-2 focus:ring-champagne/25";
+    "w-full min-w-0 max-w-full rounded-xl border border-[#DFD5C5] bg-alabaster/70 px-4 py-3 text-[15px] text-espresso outline-none transition-colors placeholder:text-stone/60 focus:border-bronze focus:bg-white focus:ring-2 focus:ring-champagne/25";
   const labelCls =
     "mb-2 block font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-stone";
 
@@ -63,7 +63,7 @@ export function Contact({ redirectOnSubmit = false }: { redirectOnSubmit?: boole
       className="mx-auto max-w-[1380px] scroll-mt-24 px-5 sm:px-8 py-20 md:py-28"
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 min-w-0">
           <BlurFade>
             <span className="font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-bronze">
               Let&apos;s work together
@@ -139,9 +139,9 @@ export function Contact({ redirectOnSubmit = false }: { redirectOnSubmit?: boole
           </div>
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 min-w-0">
           <BlurFade delay={0.18}>
-            <TiltSpotlightCard beam innerClassName="bg-white p-7 sm:p-10">
+            <TiltSpotlightCard beam innerClassName="bg-white p-5 sm:p-10">
               <form onSubmit={submit} className="space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
